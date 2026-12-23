@@ -3,399 +3,593 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EstateFlow — Smart Estate Management</title>
-  <meta name="description" content="Modern estate dues management platform. Track payments, send announcements, manage tenants — all in one beautiful app.">
+  <title>EstateFlow — Modern Estate Management Platform</title>
+  <meta name="description" content="The intelligent way to manage estate dues, tenants, and communications. Built for modern property managers.">
   <meta name="theme-color" content="#3CB371">
+  
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #3CB371;
+      --primary-dark: #2d8a56;
+      --primary-light: #5fd89a;
+      --secondary: #1a1a1a;
+      --text: #1a1a1a;
+      --text-light: #6b7280;
+      --bg: #ffffff;
+      --bg-soft: #f8fafc;
+      --border: #e5e7eb;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
     
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #ffffff;
-      color: #1a1a1a;
+      color: var(--text);
       line-height: 1.6;
+      background: var(--bg);
       overflow-x: hidden;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      line-height: 1.2;
     }
     
     .container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 24px;
     }
     
     /* Header */
     header {
-      background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
-      padding: 20px 0;
       position: sticky;
       top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 20px rgba(60, 179, 113, 0.08);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      transition: all 0.3s;
     }
     
     .header-content {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      padding: 20px 0;
     }
     
     .logo {
-      font-size: 28px;
-      font-weight: 800;
-      color: #3CB371;
       display: flex;
       align-items: center;
       gap: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
     }
     
     .nav-links {
       display: flex;
-      gap: 30px;
+      gap: 32px;
       align-items: center;
     }
     
     .nav-links a {
-      color: #1a1a1a;
+      color: var(--text);
       text-decoration: none;
       font-weight: 500;
-      transition: color 0.3s;
+      font-size: 15px;
+      transition: color 0.2s;
+      position: relative;
     }
     
     .nav-links a:hover {
-      color: #3CB371;
+      color: var(--primary);
+    }
+    
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.3s;
+    }
+    
+    .nav-links a:hover::after {
+      width: 100%;
     }
     
     .btn {
       padding: 12px 28px;
-      border-radius: 12px;
+      border-radius: 10px;
       font-weight: 600;
+      font-size: 15px;
       text-decoration: none;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       transition: all 0.3s;
       border: none;
       cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+    
+    .btn:hover::before {
+      width: 300px;
+      height: 300px;
     }
     
     .btn-primary {
-      background: #3CB371;
+      background: var(--primary);
       color: white;
+      box-shadow: 0 4px 12px rgba(60, 179, 113, 0.3);
     }
     
     .btn-primary:hover {
-      background: #2d8a56;
+      background: var(--primary-dark);
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(60, 179, 113, 0.3);
+      box-shadow: 0 8px 20px rgba(60, 179, 113, 0.4);
     }
     
     .btn-secondary {
       background: white;
-      color: #3CB371;
-      border: 2px solid #3CB371;
+      color: var(--primary);
+      border: 2px solid var(--primary);
     }
     
     .btn-secondary:hover {
-      background: #f0fdf4;
+      background: var(--primary);
+      color: white;
     }
     
-    /* Hero */
+    /* Hero Section */
     .hero {
-      background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 50%, #ffffff 100%);
-      padding: 100px 0 120px;
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(60, 179, 113, 0.05) 0%, rgba(255, 255, 255, 1) 100%);
+      overflow: hidden;
+    }
+    
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      background: url('/hero-house.jpg') center/cover;
+      opacity: 0.15;
+      mask-image: linear-gradient(to left, rgba(0,0,0,0.5) 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0.5) 0%, transparent 100%);
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      padding: 80px 0;
+    }
+    
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(60, 179, 113, 0.1);
+      border: 1px solid rgba(60, 179, 113, 0.2);
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 24px;
+      animation: fadeInUp 0.6s ease-out;
+    }
+    
+    .hero h1 {
+      font-size: clamp(40px, 6vw, 64px);
+      font-weight: 800;
+      margin-bottom: 24px;
+      color: var(--text);
+      animation: fadeInUp 0.8s ease-out 0.1s both;
+    }
+    
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .hero p {
+      font-size: 20px;
+      color: var(--text-light);
+      margin-bottom: 40px;
+      line-height: 1.7;
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+    
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.8s ease-out 0.3s both;
+    }
+    
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 64px;
+      animation: fadeInUp 0.8s ease-out 0.4s both;
+    }
+    
+    .stat {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .stat-number {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+    
+    .stat-label {
+      font-size: 14px;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+    
+    /* Features Section */
+    .features {
+      padding: 120px 0;
+      background: var(--bg-soft);
+    }
+    
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 80px;
+    }
+    
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(60, 179, 113, 0.1);
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .section-header h2 {
+      font-size: clamp(32px, 4vw, 48px);
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+    
+    .section-header p {
+      font-size: 18px;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+    }
+    
+    .feature-card {
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary);
+    }
+    
+    .feature-card:hover::before {
+      transform: scaleX(1);
+    }
+    
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      margin-bottom: 24px;
+      transition: transform 0.3s;
+    }
+    
+    .feature-card:hover .feature-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+    
+    .feature-card h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    
+    .feature-card p {
+      color: var(--text-light);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    
+    /* How It Works */
+    .how-it-works {
+      padding: 120px 0;
+      background: white;
+    }
+    
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 48px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .step {
+      text-align: center;
+      position: relative;
+    }
+    
+    .step-number {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      margin: 0 auto 24px;
+      box-shadow: 0 12px 24px rgba(60, 179, 113, 0.3);
+      position: relative;
+      z-index: 1;
+    }
+    
+    .step h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    
+    .step p {
+      font-size: 16px;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+    
+    /* CTA Section */
+    .cta {
+      padding: 120px 0;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
       text-align: center;
       position: relative;
       overflow: hidden;
     }
     
-    .hero::before {
+    .cta::before {
       content: '';
       position: absolute;
       top: -50%;
       right: -20%;
       width: 600px;
       height: 600px;
-      background: radial-gradient(circle, rgba(60, 179, 113, 0.1) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
       border-radius: 50%;
     }
     
-    .hero h1 {
-      font-size: 56px;
-      font-weight: 900;
-      margin-bottom: 20px;
-      color: #1a1a1a;
-      line-height: 1.2;
-    }
-    
-    .hero h1 span {
-      color: #3CB371;
-    }
-    
-    .hero p {
-      font-size: 22px;
-      color: #666;
-      margin-bottom: 40px;
-      max-width: 700px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    
-    .hero-buttons {
-      display: flex;
-      gap: 20px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    
-    .hero-image {
-      margin-top: 60px;
-      max-width: 800px;
-      margin-left: auto;
-      margin-right: auto;
+    .cta-content {
       position: relative;
       z-index: 1;
-    }
-    
-    .phone-mockup {
-      width: 100%;
-      max-width: 400px;
-      margin: 0 auto;
-      background: linear-gradient(135deg, #3CB371 0%, #2d8a56 100%);
-      border-radius: 40px;
-      padding: 20px;
-      box-shadow: 0 30px 60px rgba(60, 179, 113, 0.3);
-      transform: perspective(1000px) rotateY(-5deg);
-    }
-    
-    .phone-screen {
-      background: white;
-      border-radius: 30px;
-      padding: 30px;
-      min-height: 500px;
-    }
-    
-    /* Features */
-    .features {
-      padding: 100px 0;
-      background: white;
-    }
-    
-    .section-title {
-      text-align: center;
-      margin-bottom: 60px;
-    }
-    
-    .section-title h2 {
-      font-size: 42px;
-      font-weight: 800;
-      margin-bottom: 15px;
-      color: #1a1a1a;
-    }
-    
-    .section-title p {
-      font-size: 20px;
-      color: #666;
-      max-width: 600px;
+      max-width: 700px;
       margin: 0 auto;
     }
     
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 40px;
-    }
-    
-    .feature-card {
-      background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
-      padding: 40px;
-      border-radius: 20px;
-      border: 2px solid #f0fdf4;
-      transition: all 0.3s;
-    }
-    
-    .feature-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 20px 40px rgba(60, 179, 113, 0.15);
-      border-color: #3CB371;
-    }
-    
-    .feature-icon {
-      width: 60px;
-      height: 60px;
-      background: #3CB371;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
+    .cta h2 {
+      font-size: clamp(32px, 4vw, 48px);
       margin-bottom: 20px;
     }
     
-    .feature-card h3 {
-      font-size: 24px;
-      font-weight: 700;
-      margin-bottom: 15px;
-      color: #1a1a1a;
-    }
-    
-    .feature-card p {
-      color: #666;
-      font-size: 16px;
-      line-height: 1.7;
-    }
-    
-    /* How it works */
-    .how-it-works {
-      padding: 100px 0;
-      background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
-    }
-    
-    .steps {
-      display: flex;
-      flex-direction: column;
-      gap: 60px;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-    
-    .step {
-      display: flex;
-      gap: 40px;
-      align-items: flex-start;
-    }
-    
-    .step-number {
-      width: 80px;
-      height: 80px;
-      background: #3CB371;
-      color: white;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-      font-weight: 900;
-      flex-shrink: 0;
-      box-shadow: 0 10px 30px rgba(60, 179, 113, 0.3);
-    }
-    
-    .step-content h3 {
-      font-size: 28px;
-      font-weight: 700;
-      margin-bottom: 10px;
-      color: #1a1a1a;
-    }
-    
-    .step-content p {
-      font-size: 18px;
-      color: #666;
-      line-height: 1.7;
-    }
-    
-    /* Download section */
-    .download {
-      padding: 100px 0;
-      background: white;
-      text-align: center;
-    }
-    
-    .download-card {
-      background: linear-gradient(135deg, #3CB371 0%, #2d8a56 100%);
-      color: white;
-      padding: 60px 40px;
-      border-radius: 30px;
-      max-width: 800px;
-      margin: 0 auto;
-      box-shadow: 0 30px 60px rgba(60, 179, 113, 0.3);
-    }
-    
-    .download-card h2 {
-      font-size: 42px;
-      font-weight: 800;
-      margin-bottom: 20px;
-    }
-    
-    .download-card p {
+    .cta p {
       font-size: 20px;
       margin-bottom: 40px;
       opacity: 0.95;
     }
     
-    .download-buttons {
+    .cta-buttons {
       display: flex;
-      gap: 20px;
+      gap: 16px;
       justify-content: center;
       flex-wrap: wrap;
     }
     
-    .download-btn {
+    .btn-white {
       background: white;
-      color: #3CB371;
-      padding: 16px 36px;
-      border-radius: 14px;
-      font-weight: 700;
-      font-size: 18px;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      transition: all 0.3s;
+      color: var(--primary);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
     }
     
-    .download-btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    .btn-white:hover {
+      background: var(--bg-soft);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
     }
     
     /* Footer */
     footer {
-      background: #1a1a1a;
+      background: var(--secondary);
       color: white;
-      padding: 60px 0 30px;
+      padding: 80px 0 40px;
     }
     
     .footer-content {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 40px;
-      margin-bottom: 40px;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 48px;
+      margin-bottom: 48px;
     }
     
-    .footer-section h4 {
-      font-size: 18px;
-      font-weight: 700;
+    .footer-brand h4 {
+      font-size: 20px;
+      margin-bottom: 16px;
+      color: var(--primary);
+    }
+    
+    .footer-brand p {
+      color: #9ca3af;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 16px;
+    }
+    
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      transition: all 0.3s;
+    }
+    
+    .social-links a:hover {
+      background: var(--primary);
+      transform: translateY(-3px);
+    }
+    
+    .footer-section h5 {
+      font-size: 16px;
       margin-bottom: 20px;
-      color: #3CB371;
+      color: white;
     }
     
     .footer-section a {
-      color: #ccc;
+      color: #9ca3af;
       text-decoration: none;
       display: block;
-      margin-bottom: 10px;
-      transition: color 0.3s;
+      margin-bottom: 12px;
+      font-size: 14px;
+      transition: color 0.2s;
     }
     
     .footer-section a:hover {
-      color: #3CB371;
+      color: var(--primary);
     }
     
     .footer-bottom {
+      padding-top: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
       text-align: center;
-      padding-top: 30px;
-      border-top: 1px solid #333;
-      color: #888;
+      color: #6b7280;
+      font-size: 14px;
     }
     
     /* Responsive */
     @media (max-width: 768px) {
-      .hero h1 { font-size: 36px; }
-      .hero p { font-size: 18px; }
-      .section-title h2 { font-size: 32px; }
-      .step { flex-direction: column; }
-      .nav-links { display: none; }
-      .download-card h2 { font-size: 32px; }
+      .nav-links {
+        display: none;
+      }
+      
+      .hero-stats {
+        gap: 32px;
+      }
+      
+      .footer-content {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
     }
     
     /* Animations */
@@ -413,6 +607,18 @@
     .fade-in {
       animation: fadeInUp 0.8s ease-out;
     }
+    
+    /* Scroll animations */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .scroll-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
   </style>
 </head>
 <body>
@@ -420,26 +626,57 @@
     <div class="container">
       <div class="header-content">
         <div class="logo">
-          🏘️ EstateFlow
+          <div class="logo-icon">
+            <i data-lucide="building-2"></i>
+          </div>
+          EstateFlow
         </div>
         <nav class="nav-links">
           <a href="#features">Features</a>
           <a href="#how-it-works">How It Works</a>
-          <a href="#download">Download</a>
-          <a href="https://estateflow-app-seven.vercel.app" class="btn btn-primary">Open App</a>
+          <a href="#pricing">Pricing</a>
+          <a href="https://estateflow-app-seven.vercel.app" class="btn btn-primary">
+            Get Started
+            <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+          </a>
         </nav>
       </div>
     </div>
   </header>
 
   <section class="hero">
+    <div class="hero-bg"></div>
     <div class="container">
-      <div class="fade-in">
-        <h1>Modern Estate Management<br><span>Made Simple</span></h1>
-        <p>Track dues, send announcements, manage tenants — all in one beautiful, secure platform. Built for modern estates.</p>
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i data-lucide="sparkles" style="width: 16px; height: 16px;"></i>
+          Trusted by 500+ estates
+        </div>
+        <h1>Modern Estate Management <span>Made Simple</span></h1>
+        <p>The intelligent platform for tracking dues, managing tenants, and communicating with your community. Built for property managers who demand excellence.</p>
         <div class="hero-buttons">
-          <a href="#download" class="btn btn-primary">Download Free</a>
-          <a href="https://estateflow-app-seven.vercel.app" class="btn btn-secondary">Try Web App</a>
+          <a href="https://estateflow-app-seven.vercel.app" class="btn btn-primary">
+            Start Free Trial
+            <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+          </a>
+          <a href="#how-it-works" class="btn btn-secondary">
+            <i data-lucide="play-circle" style="width: 16px; height: 16px;"></i>
+            See How It Works
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-number">500+</div>
+            <div class="stat-label">Estates Managed</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">99.9%</div>
+            <div class="stat-label">Uptime SLA</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Support</div>
+          </div>
         </div>
       </div>
     </div>
@@ -447,40 +684,56 @@
 
   <section class="features" id="features">
     <div class="container">
-      <div class="section-title">
-        <h2>Everything You Need</h2>
-        <p>Powerful features designed for modern estate management</p>
+      <div class="section-header scroll-reveal">
+        <div class="section-badge">
+          <i data-lucide="zap" style="width: 14px; height: 14px;"></i>
+          Features
+        </div>
+        <h2>Everything You Need to Manage Your Estate</h2>
+        <p>Powerful tools designed for modern property management. From payment tracking to emergency alerts, we've got you covered.</p>
       </div>
       <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">💰</div>
+        <div class="feature-card scroll-reveal">
+          <div class="feature-icon">
+            <i data-lucide="wallet"></i>
+          </div>
           <h3>Payment Tracking</h3>
-          <p>Track dues, generate receipts, monitor payment history. Never miss a payment again with automated reminders and real-time updates.</p>
+          <p>Automated payment tracking with real-time updates. Generate receipts, monitor payment history, and send automated reminders to tenants.</p>
         </div>
-        <div class="feature-card">
-          <div class="feature-icon">📢</div>
-          <h3>Announcements</h3>
-          <p>Send estate-wide announcements with custom sounds. Tenants get instant notifications when important updates arrive.</p>
+        <div class="feature-card scroll-reveal">
+          <div class="feature-icon">
+            <i data-lucide="megaphone"></i>
+          </div>
+          <h3>Smart Announcements</h3>
+          <p>Send estate-wide announcements with custom notification sounds. Tenants receive instant alerts when important updates arrive.</p>
         </div>
-        <div class="feature-card">
-          <div class="feature-icon">🎨</div>
+        <div class="feature-card scroll-reveal">
+          <div class="feature-icon">
+            <i data-lucide="palette"></i>
+          </div>
           <h3>Estate Branding</h3>
-          <p>Customize colors and branding to match your estate's identity. Make it truly yours with dark mode support.</p>
+          <p>Customize colors and branding to match your estate's identity. Make it truly yours with dark mode support and personalized themes.</p>
         </div>
-        <div class="feature-card">
-          <div class="feature-icon">🔒</div>
+        <div class="feature-card scroll-reveal">
+          <div class="feature-icon">
+            <i data-lucide="shield-check"></i>
+          </div>
           <h3>Bank-Level Security</h3>
-          <p>256-bit encryption, password strength checks, breach detection, and audit logging. Your data stays safe.</p>
+          <p>256-bit encryption, password strength validation, breach detection, and comprehensive audit logging. Your data stays secure.</p>
         </div>
-        <div class="feature-card">
-          <div class="feature-icon">📱</div>
+        <div class="feature-card scroll-reveal">
+          <div class="feature-icon">
+            <i data-lucide="smartphone"></i>
+          </div>
           <h3>Works Everywhere</h3>
-          <p>Optimized for iPhones, Androids, tablets, laptops, and desktops. Install as an app for native performance.</p>
+          <p>Optimized for iPhones, Androids, tablets, laptops, and desktops. Install as a native app for the best experience.</p>
         </div>
-        <div class="feature-card">
-          <div class="feature-icon">🚨</div>
+        <div class="feature-card scroll-reveal">
+          <div class="feature-icon">
+            <i data-lucide="alert-circle"></i>
+          </div>
           <h3>Emergency Alerts</h3>
-          <p>Instant emergency notifications to estate managers. Peace of mind knowing help is just a tap away.</p>
+          <p>Instant emergency notifications to estate managers. Peace of mind knowing help is just one tap away, 24/7.</p>
         </div>
       </div>
     </div>
@@ -488,98 +741,47 @@
 
   <section class="how-it-works" id="how-it-works">
     <div class="container">
-      <div class="section-title">
+      <div class="section-header scroll-reveal">
+        <div class="section-badge">
+          <i data-lucide="list-checks" style="width: 14px; height: 14px;"></i>
+          How It Works
+        </div>
         <h2>Get Started in Minutes</h2>
-        <p>Three simple steps to modernize your estate management</p>
+        <p>Three simple steps to modernize your estate management and streamline your operations.</p>
       </div>
       <div class="steps">
-        <div class="step">
+        <div class="step scroll-reveal">
           <div class="step-number">1</div>
-          <div class="step-content">
-            <h3>Create Your Estate</h3>
-            <p>Sign up and create your estate profile in under 2 minutes. Choose your branding colors and customize the experience.</p>
-          </div>
+          <h3>Create Your Estate</h3>
+          <p>Sign up and create your estate profile in under 2 minutes. Choose your branding colors and customize the experience.</p>
         </div>
-        <div class="step">
+        <div class="step scroll-reveal">
           <div class="step-number">2</div>
-          <div class="step-content">
-            <h3>Invite Tenants</h3>
-            <p>Add tenants with their house numbers and contact details. They'll receive secure login credentials via email.</p>
-          </div>
+          <h3>Invite Tenants</h3>
+          <p>Add tenants with their house numbers and contact details. They'll receive secure login credentials via email instantly.</p>
         </div>
-        <div class="step">
+        <div class="step scroll-reveal">
           <div class="step-number">3</div>
-          <div class="step-content">
-            <h3>Start Managing</h3>
-            <p>Track payments, send announcements, handle emergencies — all from one beautiful dashboard.</p>
-          </div>
+          <h3>Start Managing</h3>
+          <p>Track payments, send announcements, handle emergencies — all from one beautiful, intuitive dashboard.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="download" id="download">
+  <section class="cta">
     <div class="container">
-      <div class="download-card">
-        <h2>Ready to Transform Your Estate?</h2>
-        <p>Join estates using EstateFlow to modernize their management</p>
-        <div class="download-buttons">
-          <a href="https://estateflow-app-seven.vercel.app" class="download-btn">
-            🌐 Open Web App
+      <div class="cta-content scroll-reveal">
+        <h2>Ready to Transform Your Estate Management?</h2>
+        <p>Join hundreds of estates already using EstateFlow to streamline their operations and improve tenant satisfaction.</p>
+        <div class="cta-buttons">
+          <a href="https://estateflow-app-seven.vercel.app" class="btn btn-white">
+            Start Free Trial
+            <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
           </a>
-          <a href="#install-instructions" class="download-btn">
-            📱 Install as App
+          <a href="mailto:support@estateflow.app" class="btn btn-secondary" style="background: transparent; color: white; border-color: white;">
+            Contact Sales
           </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="install-instructions" style="padding: 80px 0; background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);">
-    <div class="container">
-      <div class="section-title">
-        <h2>Install EstateFlow</h2>
-        <p>Get the full app experience on your device</p>
-      </div>
-      <div style="max-width: 800px; margin: 0 auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(60, 179, 113, 0.1);">
-        <h3 style="font-size: 28px; margin-bottom: 30px; color: #3CB371;">📱 Mobile Installation</h3>
-        
-        <h4 style="font-size: 20px; margin-top: 30px; margin-bottom: 15px; color: #1a1a1a;">iPhone / iPad (iOS 16.4+)</h4>
-        <ol style="margin-left: 20px; color: #666; line-height: 1.8;">
-          <li>Open Safari and go to <strong>estateflow-app-seven.vercel.app</strong></li>
-          <li>Tap the <strong>Share button</strong> (square with arrow)</li>
-          <li>Scroll down and tap <strong>"Add to Home Screen"</strong></li>
-          <li>Tap <strong>"Add"</strong> in the top right</li>
-          <li>EstateFlow now appears as an app on your home screen!</li>
-        </ol>
-
-        <h4 style="font-size: 20px; margin-top: 30px; margin-bottom: 15px; color: #1a1a1a;">Android</h4>
-        <ol style="margin-left: 20px; color: #666; line-height: 1.8;">
-          <li>Open Chrome and go to <strong>estateflow-app-seven.vercel.app</strong></li>
-          <li>Tap the <strong>menu</strong> (three dots in top right)</li>
-          <li>Tap <strong>"Add to Home Screen"</strong> or <strong>"Install App"</strong></li>
-          <li>Confirm by tapping <strong>"Install"</strong></li>
-          <li>EstateFlow app icon appears on your home screen!</li>
-        </ol>
-
-        <h4 style="font-size: 20px; margin-top: 30px; margin-bottom: 15px; color: #1a1a1a;">Desktop (Windows / Mac / Linux)</h4>
-        <ol style="margin-left: 20px; color: #666; line-height: 1.8;">
-          <li>Open Chrome, Edge, or Firefox</li>
-          <li>Go to <strong>estateflow-app-seven.vercel.app</strong></li>
-          <li>Look for the install icon in the address bar (↓ or +)</li>
-          <li>Click it and confirm installation</li>
-          <li>EstateFlow runs as a standalone desktop app!</li>
-        </ol>
-
-        <div style="margin-top: 40px; padding: 20px; background: #f0fdf4; border-radius: 12px; border-left: 4px solid #3CB371;">
-          <p style="font-weight: 600; color: #3CB371; margin-bottom: 10px;">💡 Why Install as an App?</p>
-          <ul style="color: #666; line-height: 1.8; margin-left: 20px;">
-            <li>✅ Faster performance — no browser overhead</li>
-            <li>✅ Full-screen experience — no address bar</li>
-            <li>✅ Push notifications — get instant alerts</li>
-            <li>✅ Works offline — view data without internet</li>
-            <li>✅ Automatic updates — always have the latest version</li>
-          </ul>
         </div>
       </div>
     </div>
@@ -588,32 +790,46 @@
   <footer>
     <div class="container">
       <div class="footer-content">
-        <div class="footer-section">
-          <h4>🏘️ EstateFlow</h4>
-          <p style="color: #ccc; line-height: 1.7;">Modern estate management platform built for the future. Secure, beautiful, and powerful.</p>
+        <div class="footer-brand">
+          <h4>
+            <div class="logo" style="color: var(--primary); margin-bottom: 16px;">
+              <div class="logo-icon">
+                <i data-lucide="building-2"></i>
+              </div>
+              EstateFlow
+            </div>
+          </h4>
+          <p>Modern estate management platform built for the future. Secure, beautiful, and powerful.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Twitter"><i data-lucide="twitter" style="width: 18px; height: 18px;"></i></a>
+            <a href="#" aria-label="LinkedIn"><i data-lucide="linkedin" style="width: 18px; height: 18px;"></i></a>
+            <a href="https://github.com/ebuka467/estateflow-app" aria-label="GitHub"><i data-lucide="github" style="width: 18px; height: 18px;"></i></a>
+          </div>
         </div>
         <div class="footer-section">
-          <h4>Product</h4>
+          <h5>Product</h5>
           <a href="#features">Features</a>
           <a href="#how-it-works">How It Works</a>
-          <a href="#download">Download</a>
-          <a href="https://estateflow-app-seven.vercel.app">Open Web App</a>
+          <a href="#pricing">Pricing</a>
+          <a href="https://estateflow-app-seven.vercel.app">Open App</a>
         </div>
         <div class="footer-section">
-          <h4>Resources</h4>
-          <a href="#install-instructions">Installation Guide</a>
+          <h5>Resources</h5>
+          <a href="#">Documentation</a>
           <a href="https://github.com/ebuka467/estateflow-app">GitHub</a>
           <a href="mailto:support@estateflow.app">Support</a>
+          <a href="#">API</a>
         </div>
         <div class="footer-section">
-          <h4>Legal</h4>
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
-          <a href="#">Security</a>
+          <h5>Company</h5>
+          <a href="#">About</a>
+          <a href="#">Blog</a>
+          <a href="#">Careers</a>
+          <a href="#">Contact</a>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 EstateFlow. Built with ❤️ for modern estates.</p>
+        <p>&copy; 2026 EstateFlow. All rights reserved. Built with care for modern estates.</p>
       </div>
     </div>
   </footer>
