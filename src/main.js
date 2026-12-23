@@ -12,16 +12,17 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   });
 });
 
-// Scroll reveal animation
+// Scroll reveal animation with Intersection Observer
 const observerOptions = {
   threshold: 0.1,
-  rootMargin: '0px 0px -50px 0px'
+  rootMargin: '0px 0px -100px 0px'
 };
 
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
     }
   });
 }, observerOptions);
@@ -30,20 +31,20 @@ document.querySelectorAll('.scroll-reveal').forEach(el => {
   observer.observe(el);
 });
 
-// Header scroll effect
-let lastScroll = 0;
+// Header shadow on scroll
 const header = document.querySelector('header');
+let lastScroll = 0;
 
 window.addEventListener('scroll', () => {
   const currentScroll = window.pageYOffset;
   
-  if (currentScroll <= 0) {
-    header.style.boxShadow = 'none';
+  if (currentScroll > 10) {
+    header.style.boxShadow = 'var(--shadow-sm)';
   } else {
-    header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.08)';
+    header.style.boxShadow = 'none';
   }
   
   lastScroll = currentScroll;
-});
+}, { passive: true });
 
-console.log('🏘️ EstateFlow Landing Page loaded successfully');
+console.log('EstateFlow Landing Page loaded');
