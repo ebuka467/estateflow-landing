@@ -19,6 +19,7 @@ window.addEventListener('scroll', () => {
 
 // Hero parallax effect
 const heroImage = document.getElementById('hero-image');
+const heroImageDark = document.getElementById('hero-image-dark');
 const hero = document.getElementById('hero');
 
 window.addEventListener('scroll', () => {
@@ -27,7 +28,15 @@ window.addEventListener('scroll', () => {
   
   if (scrolled < heroHeight) {
     const parallax = scrolled * 0.5;
-    heroImage.style.transform = `translateY(${parallax}px) scale(${1 + scrolled * 0.0005})`;
+    const scale = 1 + scrolled * 0.0005;
+    const transform = `translateY(${parallax}px) scale(${scale})`;
+    
+    if (heroImage) {
+      heroImage.style.transform = transform;
+    }
+    if (heroImageDark) {
+      heroImageDark.style.transform = transform;
+    }
   }
 }, { passive: true });
 

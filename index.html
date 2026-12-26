@@ -249,6 +249,24 @@
       transition: transform 0.1s linear;
     }
     
+    .hero-bg-light {
+      display: block;
+    }
+    
+    .hero-bg-dark {
+      display: none;
+    }
+    
+    @media (prefers-color-scheme: dark) {
+      .hero-bg-light {
+        display: none;
+      }
+      
+      .hero-bg-dark {
+        display: block;
+      }
+    }
+    
     .hero-overlay {
       position: absolute;
       top: 0;
@@ -943,7 +961,8 @@
 
   <section class="hero" id="hero">
     <div class="hero-bg">
-      <img src="/hero-house.jpg" alt="Modern estate building" id="hero-image">
+      <img src="/hero-light.jpg" alt="Modern estate building" id="hero-image" class="hero-bg-light">
+      <img src="/hero-dark.jpg" alt="Modern estate building" id="hero-image-dark" class="hero-bg-dark">
     </div>
     <div class="hero-overlay"></div>
     <div class="hero-gradient-fade"></div>
