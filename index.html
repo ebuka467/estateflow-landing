@@ -4,60 +4,55 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EstateFlow — Modern Estate Management Platform</title>
-  <meta name="description" content="The intelligent way to manage estate dues, tenants, and communications.">
+  <meta name="description" content="The intelligent way to manage estate dues, tenants, and communications. Built for Nigerian property managers.">
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
   
   <style>
-    /* OKLCH Color Palette - Perceptually Uniform */
+    /* OKLCH Color Palette */
     :root {
-      /* Mint Green Primary */
       --primary-50: oklch(97% 0.02 155);
       --primary-100: oklch(94% 0.04 155);
       --primary-200: oklch(88% 0.08 155);
       --primary-300: oklch(82% 0.12 155);
       --primary-400: oklch(76% 0.16 155);
-      --primary-500: oklch(70% 0.20 155); /* #3CB371 equivalent */
+      --primary-500: oklch(70% 0.20 155);
       --primary-600: oklch(60% 0.18 155);
       --primary-700: oklch(50% 0.16 155);
       --primary-800: oklch(40% 0.14 155);
       --primary-900: oklch(30% 0.10 155);
       
-      /* Warm White Background */
       --bg-primary: oklch(98% 0.005 90);
       --bg-secondary: oklch(96% 0.008 90);
       --bg-tertiary: oklch(94% 0.01 90);
       
-      /* Neutral Text */
       --text-primary: oklch(20% 0.02 270);
       --text-secondary: oklch(45% 0.02 270);
       --text-tertiary: oklch(60% 0.02 270);
       
-      /* Borders */
       --border-primary: oklch(88% 0.01 90 / 0.4);
       --border-secondary: oklch(85% 0.01 90 / 0.2);
       
-      /* Shadows */
       --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.04);
       --shadow-md: 0 4px 8px oklch(0% 0 0 / 0.06);
       --shadow-lg: 0 12px 24px oklch(0% 0 0 / 0.08);
+      --shadow-xl: 0 20px 40px oklch(0% 0 0 / 0.12);
       
-      /* Spacing */
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
       --radius-xl: 24px;
       
-      /* Transitions - Squash & Stretch, No Bounce */
       --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
       --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
       --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slower: 800ms cubic-bezier(0.4, 0, 0.2, 1);
     }
     
     * {
@@ -77,8 +72,8 @@
     
     h1, h2, h3, h4, h5, h6 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 600;
-      line-height: 1.3;
+      font-weight: 700;
+      line-height: 1.2;
       letter-spacing: -0.02em;
     }
     
@@ -90,19 +85,31 @@
     
     /* Header */
     header {
-      position: sticky;
+      position: fixed;
       top: 0;
-      background: var(--bg-primary / 0.8);
+      left: 0;
+      right: 0;
+      background: transparent;
+      backdrop-filter: blur(0px);
+      z-index: 1000;
+      transition: all var(--transition-base);
+    }
+    
+    header.scrolled {
+      background: var(--bg-primary / 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-primary);
-      z-index: 1000;
     }
     
     .header-content {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 20px 0;
+      padding: 24px 0;
+    }
+    
+    header.scrolled .header-content {
+      padding: 16px 0;
     }
     
     .logo {
@@ -112,8 +119,13 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 20px;
       font-weight: 700;
-      color: var(--text-primary);
+      color: white;
       text-decoration: none;
+      transition: color var(--transition-base);
+    }
+    
+    header.scrolled .logo {
+      color: var(--text-primary);
     }
     
     .logo-icon {
@@ -139,14 +151,22 @@
     }
     
     .nav-links a {
-      color: var(--text-secondary);
+      color: white;
       text-decoration: none;
       font-weight: 500;
       font-size: 15px;
       transition: color var(--transition-fast);
     }
     
+    header.scrolled .nav-links a {
+      color: var(--text-secondary);
+    }
+    
     .nav-links a:hover {
+      color: var(--primary-300);
+    }
+    
+    header.scrolled .nav-links a:hover {
       color: var(--text-primary);
     }
     
@@ -180,28 +200,43 @@
     }
     
     .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+    }
+    
+    header.scrolled .btn-secondary {
       background: transparent;
       color: var(--text-primary);
       border: 1px solid var(--border-primary);
     }
     
     .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+    
+    header.scrolled .btn-secondary:hover {
       background: var(--bg-secondary);
       border-color: var(--text-tertiary);
     }
     
-    /* Hero Section - Left Aligned */
+    /* Hero Section - Full Width Cinematic */
     .hero {
-      padding: 120px 0 80px;
       position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
       overflow: hidden;
     }
     
     .hero-bg {
       position: absolute;
       top: 0;
-      right: 0;
-      width: 50%;
+      left: 0;
+      width: 100%;
       height: 100%;
       z-index: 0;
     }
@@ -211,15 +246,43 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
-      opacity: 0.15;
-      mask-image: linear-gradient(to left, oklch(0% 0 0 / 0.3) 0%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to left, oklch(0% 0 0 / 0.3) 0%, transparent 100%);
+      transition: transform 0.1s linear;
+    }
+    
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        180deg,
+        oklch(0% 0 0 / 0.6) 0%,
+        oklch(0% 0 0 / 0.4) 50%,
+        oklch(0% 0 0 / 0.7) 100%
+      );
+      z-index: 1;
+    }
+    
+    .hero-gradient-fade {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        var(--bg-primary) 100%
+      );
+      z-index: 2;
     }
     
     .hero-content {
       position: relative;
-      z-index: 1;
-      max-width: 640px;
+      z-index: 3;
+      max-width: 800px;
+      color: white;
       text-align: left;
     }
     
@@ -227,39 +290,52 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 12px;
-      background: var(--primary-100);
-      border: 1px solid var(--primary-200);
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: var(--radius-sm);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
-      color: var(--primary-700);
+      color: white;
       margin-bottom: 24px;
+      backdrop-filter: blur(8px);
     }
     
     .hero h1 {
-      font-size: clamp(40px, 5vw, 56px);
-      margin-bottom: 20px;
-      color: var(--text-primary);
+      font-size: clamp(48px, 7vw, 80px);
+      font-weight: 800;
+      margin-bottom: 24px;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--primary-300) 0%, var(--primary-500) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
     
     .hero p {
-      font-size: 18px;
-      color: var(--text-secondary);
-      margin-bottom: 32px;
+      font-size: 20px;
       line-height: 1.7;
+      margin-bottom: 40px;
+      opacity: 0.95;
+      max-width: 640px;
     }
     
     .hero-buttons {
       display: flex;
-      gap: 12px;
+      gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 48px;
+      margin-bottom: 64px;
     }
     
     .hero-stats {
       display: flex;
       gap: 48px;
+      padding-top: 48px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
     }
     
     .stat {
@@ -269,22 +345,46 @@
     
     .stat-number {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 32px;
-      font-weight: 700;
-      color: var(--primary-600);
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--primary-300);
       line-height: 1;
     }
     
     .stat-label {
       font-size: 14px;
-      color: var(--text-tertiary);
-      margin-top: 4px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 8px;
     }
     
-    /* Features Section - Left Aligned */
+    /* Scroll Indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      color: white;
+      opacity: 0.6;
+      animation: bounce 2s infinite;
+    }
+    
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateX(-50%) translateY(0);
+      }
+      40% {
+        transform: translateX(-50%) translateY(-10px);
+      }
+      60% {
+        transform: translateX(-50%) translateY(-5px);
+      }
+    }
+    
+    /* Features Section */
     .features {
       padding: 120px 0;
-      background: var(--bg-secondary);
+      background: var(--bg-primary);
     }
     
     .section-header {
@@ -307,13 +407,13 @@
     }
     
     .section-header h2 {
-      font-size: clamp(32px, 4vw, 40px);
-      margin-bottom: 12px;
+      font-size: clamp(32px, 4vw, 48px);
+      margin-bottom: 16px;
       color: var(--text-primary);
     }
     
     .section-header p {
-      font-size: 17px;
+      font-size: 18px;
       color: var(--text-secondary);
       line-height: 1.7;
     }
@@ -333,14 +433,14 @@
     }
     
     .feature-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
       border-color: var(--primary-200);
     }
     
     .feature-icon {
-      width: 48px;
-      height: 48px;
+      width: 56px;
+      height: 56px;
       background: var(--primary-100);
       border-radius: var(--radius-md);
       display: flex;
@@ -352,22 +452,277 @@
     }
     
     .feature-card:hover .feature-icon {
-      transform: scale(1.08);
+      transform: scale(1.08) rotate(5deg);
     }
     
     .feature-card h3 {
-      font-size: 20px;
-      margin-bottom: 8px;
+      font-size: 22px;
+      margin-bottom: 12px;
       color: var(--text-primary);
     }
     
     .feature-card p {
       color: var(--text-secondary);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    
+    /* Pricing Section */
+    .pricing {
+      padding: 120px 0;
+      background: var(--bg-secondary);
+    }
+    
+    .pricing-card {
+      background: var(--bg-primary);
+      padding: 48px;
+      border-radius: var(--radius-xl);
+      border: 2px solid var(--primary-200);
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .pricing-badge {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      padding: 6px 12px;
+      background: var(--primary-500);
+      color: white;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .pricing-header {
+      margin-bottom: 32px;
+    }
+    
+    .pricing-header h3 {
+      font-size: 32px;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+    
+    .pricing-header p {
+      font-size: 16px;
+      color: var(--text-secondary);
+    }
+    
+    .pricing-amount {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+    
+    .pricing-amount .percentage {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 64px;
+      font-weight: 800;
+      color: var(--primary-600);
+      line-height: 1;
+    }
+    
+    .pricing-amount .description {
+      font-size: 18px;
+      color: var(--text-secondary);
+    }
+    
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 40px;
+    }
+    
+    .pricing-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-secondary);
+    }
+    
+    .pricing-features li:last-child {
+      border-bottom: none;
+    }
+    
+    .pricing-features i {
+      color: var(--primary-500);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    
+    .pricing-features span {
+      color: var(--text-secondary);
       font-size: 15px;
       line-height: 1.6;
     }
     
-    /* How It Works - Left Aligned */
+    /* Payment Section */
+    .payment {
+      padding: 120px 0;
+      background: var(--bg-primary);
+    }
+    
+    .payment-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    
+    .payment-content h2 {
+      font-size: clamp(32px, 4vw, 40px);
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+    
+    .payment-content p {
+      font-size: 17px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+    
+    .payment-features {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .payment-feature {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    
+    .payment-feature-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--primary-100);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-700);
+      flex-shrink: 0;
+    }
+    
+    .payment-feature-content h4 {
+      font-size: 18px;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+    
+    .payment-feature-content p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    
+    .payment-visual {
+      background: var(--bg-secondary);
+      padding: 48px;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-primary);
+    }
+    
+    .paystack-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-primary);
+    }
+    
+    .paystack-logo i {
+      color: var(--primary-500);
+    }
+    
+    .paystack-logo span {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    
+    .payment-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    
+    .payment-stat {
+      text-align: center;
+    }
+    
+    .payment-stat-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--primary-600);
+      margin-bottom: 4px;
+    }
+    
+    .payment-stat-label {
+      font-size: 14px;
+      color: var(--text-tertiary);
+    }
+    
+    /* Security Section */
+    .security {
+      padding: 120px 0;
+      background: var(--bg-secondary);
+    }
+    
+    .security-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+    
+    .security-card {
+      background: var(--bg-primary);
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-primary);
+      transition: all var(--transition-base);
+    }
+    
+    .security-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .security-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--primary-100);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-700);
+      margin-bottom: 20px;
+    }
+    
+    .security-card h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+    
+    .security-card p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    
+    /* How It Works */
     .how-it-works {
       padding: 120px 0;
       background: var(--bg-primary);
@@ -385,8 +740,8 @@
     }
     
     .step-number {
-      width: 56px;
-      height: 56px;
+      width: 64px;
+      height: 64px;
       background: var(--primary-100);
       color: var(--primary-700);
       border-radius: 50%;
@@ -394,29 +749,29 @@
       align-items: center;
       justify-content: center;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 24px;
-      font-weight: 700;
-      margin-bottom: 20px;
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 24px;
       transition: transform var(--transition-fast);
     }
     
     .step:hover .step-number {
-      transform: scale(1.05);
+      transform: scale(1.1);
     }
     
     .step h3 {
-      font-size: 20px;
-      margin-bottom: 8px;
+      font-size: 22px;
+      margin-bottom: 12px;
       color: var(--text-primary);
     }
     
     .step p {
-      font-size: 15px;
+      font-size: 16px;
       color: var(--text-secondary);
-      line-height: 1.6;
+      line-height: 1.7;
     }
     
-    /* CTA Section - Left Aligned */
+    /* CTA Section */
     .cta {
       padding: 120px 0;
       background: var(--bg-secondary);
@@ -428,21 +783,21 @@
     }
     
     .cta h2 {
-      font-size: clamp(32px, 4vw, 40px);
-      margin-bottom: 16px;
+      font-size: clamp(32px, 4vw, 48px);
+      margin-bottom: 20px;
       color: var(--text-primary);
     }
     
     .cta p {
       font-size: 18px;
       color: var(--text-secondary);
-      margin-bottom: 32px;
+      margin-bottom: 40px;
       line-height: 1.7;
     }
     
     .cta-buttons {
       display: flex;
-      gap: 12px;
+      gap: 16px;
       flex-wrap: wrap;
     }
     
@@ -525,17 +880,21 @@
         gap: 32px;
       }
       
+      .payment-grid {
+        grid-template-columns: 1fr;
+      }
+      
       .footer-content {
         grid-template-columns: 1fr;
         gap: 32px;
       }
     }
     
-    /* Scroll Animations - Fade In Up */
+    /* Scroll Animations */
     .scroll-reveal {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity var(--transition-slow), transform var(--transition-slow);
+      transform: translateY(30px);
+      transition: opacity var(--transition-slower), transform var(--transition-slower);
     }
     
     .scroll-reveal.visible {
@@ -559,7 +918,7 @@
   </style>
 </head>
 <body>
-  <header>
+  <header id="header">
     <div class="container">
       <div class="header-content">
         <a href="#" class="logo">
@@ -570,7 +929,9 @@
         </a>
         <nav class="nav-links">
           <a href="#features">Features</a>
-          <a href="#how-it-works">How It Works</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#payment">Payments</a>
+          <a href="#security">Security</a>
           <a href="https://estateflow-app-seven.vercel.app" class="btn btn-primary">
             Get Started
             <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
@@ -580,25 +941,27 @@
     </div>
   </header>
 
-  <section class="hero">
+  <section class="hero" id="hero">
     <div class="hero-bg">
-      <img src="/hero-house.jpg" alt="Modern estate building">
+      <img src="/hero-house.jpg" alt="Modern estate building" id="hero-image">
     </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-gradient-fade"></div>
     <div class="container">
       <div class="hero-content">
         <div class="hero-badge">
-          <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i>
-          Trusted by 500+ estates
+          <i data-lucide="sparkles" style="width: 16px; height: 16px;"></i>
+          Trusted by 500+ Nigerian Estates
         </div>
-        <h1>Modern Estate Management Made Simple</h1>
-        <p>The intelligent platform for tracking dues, managing tenants, and communicating with your community. Built for property managers who demand excellence.</p>
+        <h1>Modern Estate Management <span>Made Simple</span></h1>
+        <p>The intelligent platform for tracking dues, managing tenants, and communicating with your community. Built specifically for Nigerian property managers who demand excellence.</p>
         <div class="hero-buttons">
           <a href="https://estateflow-app-seven.vercel.app" class="btn btn-primary">
             Start Free Trial
             <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
           </a>
-          <a href="#how-it-works" class="btn btn-secondary">
-            See How It Works
+          <a href="#pricing" class="btn btn-secondary">
+            View Pricing
           </a>
         </div>
         <div class="hero-stats">
@@ -607,8 +970,8 @@
             <div class="stat-label">Estates Managed</div>
           </div>
           <div class="stat">
-            <div class="stat-number">99.9%</div>
-            <div class="stat-label">Uptime SLA</div>
+            <div class="stat-number">₦50M+</div>
+            <div class="stat-label">Dues Collected</div>
           </div>
           <div class="stat">
             <div class="stat-number">24/7</div>
@@ -616,6 +979,9 @@
           </div>
         </div>
       </div>
+    </div>
+    <div class="scroll-indicator">
+      <i data-lucide="chevron-down" style="width: 32px; height: 32px;"></i>
     </div>
   </section>
 
@@ -627,7 +993,7 @@
           Features
         </div>
         <h2>Everything You Need</h2>
-        <p>Powerful tools designed for modern property management. From payment tracking to emergency alerts, we've got you covered.</p>
+        <p>Powerful tools designed for modern Nigerian property management. From payment tracking to emergency alerts, we've got you covered.</p>
       </div>
       <div class="features-grid">
         <div class="feature-card scroll-reveal">
@@ -635,42 +1001,238 @@
             <i data-lucide="wallet"></i>
           </div>
           <h3>Payment Tracking</h3>
-          <p>Automated payment tracking with real-time updates. Generate receipts, monitor history, and send reminders.</p>
+          <p>Automated payment tracking with Paystack integration. Generate receipts, monitor history, and send reminders automatically.</p>
         </div>
         <div class="feature-card scroll-reveal">
           <div class="feature-icon">
             <i data-lucide="megaphone"></i>
           </div>
           <h3>Smart Announcements</h3>
-          <p>Send estate-wide announcements with custom notification sounds. Instant alerts when updates arrive.</p>
+          <p>Send estate-wide announcements with custom notification sounds. Instant alerts when updates arrive via push notifications.</p>
         </div>
         <div class="feature-card scroll-reveal">
           <div class="feature-icon">
             <i data-lucide="palette"></i>
           </div>
           <h3>Estate Branding</h3>
-          <p>Customize colors and branding to match your estate's identity. Dark mode support included.</p>
+          <p>Customize colors and branding to match your estate's identity. Dark mode support included for professional appearance.</p>
         </div>
         <div class="feature-card scroll-reveal">
           <div class="feature-icon">
             <i data-lucide="shield-check"></i>
           </div>
           <h3>Bank-Level Security</h3>
-          <p>256-bit encryption, password validation, breach detection, and audit logging. Your data stays secure.</p>
+          <p>256-bit encryption, gate & keypass access control, audit logging. Your data stays secure with Nigerian data protection compliance.</p>
         </div>
         <div class="feature-card scroll-reveal">
           <div class="feature-icon">
             <i data-lucide="smartphone"></i>
           </div>
           <h3>Works Everywhere</h3>
-          <p>Optimized for all devices. Install as a native app for the best experience on mobile and desktop.</p>
+          <p>Optimized for all devices. Install as a native app on iOS, Android, or desktop. Works offline with automatic sync.</p>
         </div>
         <div class="feature-card scroll-reveal">
           <div class="feature-icon">
             <i data-lucide="alert-circle"></i>
           </div>
           <h3>Emergency Alerts</h3>
-          <p>Instant emergency notifications to estate managers. Help is one tap away, 24/7.</p>
+          <p>Instant emergency notifications to estate managers. Help is one tap away, 24/7. Critical for security and safety.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-header scroll-reveal">
+        <div class="section-badge">
+          <i data-lucide="tag" style="width: 14px; height: 14px;"></i>
+          Pricing
+        </div>
+        <h2>Simple, Transparent Pricing</h2>
+        <p>Only pay when you collect dues. No monthly fees, no hidden charges. Just a small service fee on successful transactions.</p>
+      </div>
+      <div class="pricing-card scroll-reveal">
+        <div class="pricing-badge">Pay As You Go</div>
+        <div class="pricing-header">
+          <h3>Estate Management Plan</h3>
+          <p>Everything you need to manage your estate professionally</p>
+        </div>
+        <div class="pricing-amount">
+          <span class="percentage">10%</span>
+          <span class="description">service fee on collected dues</span>
+        </div>
+        <ul class="pricing-features">
+          <li>
+            <i data-lucide="check-circle" style="width: 20px; height: 20px;"></i>
+            <span><strong>Unlimited tenants</strong> — No per-tenant charges. Add as many tenants as you need.</span>
+          </li>
+          <li>
+            <i data-lucide="check-circle" style="width: 20px; height: 20px;"></i>
+            <span><strong>Unlimited properties</strong> — Manage multiple estates from one account.</span>
+          </li>
+          <li>
+            <i data-lucide="check-circle" style="width: 20px; height: 20px;"></i>
+            <span><strong>Paystack integration</strong> — Secure payments via card, bank transfer, or USSD.</span>
+          </li>
+          <li>
+            <i data-lucide="check-circle" style="width: 20px; height: 20px;"></i>
+            <span><strong>Automated receipts</strong> — Generate and send receipts automatically.</span>
+          </li>
+          <li>
+            <i data-lucide="check-circle" style="width: 20px; height: 20px;"></i>
+            <span><strong>Push notifications</strong> — Instant alerts for payments and announcements.</span>
+          </li>
+          <li>
+            <i data-lucide="check-circle" style="width: 20px; height: 20px;"></i>
+            <span><strong>Emergency alerts</strong> — Critical notifications for security incidents.</span>
+          </li>
+          <li>
+            <i data-lucide="check-circle" style="width: 20px; height: 20px;"></i>
+            <span><strong>Dark mode & branding</strong> — Customize to match your estate identity.</span>
+          </li>
+          <li>
+            <i data-lucide="check-circle" style="width: 20px; height: 20px;"></i>
+            <span><strong>24/7 support</strong> — Get help whenever you need it.</span>
+          </li>
+        </ul>
+        <a href="https://estateflow-app-seven.vercel.app" class="btn btn-primary" style="width: 100%; justify-content: center;">
+          Start Free Trial
+          <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="payment" id="payment">
+    <div class="container">
+      <div class="payment-grid">
+        <div class="payment-content scroll-reveal">
+          <div class="section-badge">
+            <i data-lucide="credit-card" style="width: 14px; height: 14px;"></i>
+            Payments
+          </div>
+          <h2>Secure Payments with Paystack</h2>
+          <p>Integrated with Paystack, Nigeria's leading payment gateway. Accept payments via card, bank transfer, or USSD with automatic reconciliation.</p>
+          <div class="payment-features">
+            <div class="payment-feature">
+              <div class="payment-feature-icon">
+                <i data-lucide="credit-card" style="width: 24px; height: 24px;"></i>
+              </div>
+              <div class="payment-feature-content">
+                <h4>Multiple Payment Methods</h4>
+                <p>Accept cards, bank transfers, USSD, and mobile money. Tenants pay their preferred way.</p>
+              </div>
+            </div>
+            <div class="payment-feature">
+              <div class="payment-feature-icon">
+                <i data-lucide="receipt" style="width: 24px; height: 24px;"></i>
+              </div>
+              <div class="payment-feature-content">
+                <h4>Automatic Receipts</h4>
+                <p>Generate and email receipts instantly. No manual work required.</p>
+              </div>
+            </div>
+            <div class="payment-feature">
+              <div class="payment-feature-icon">
+                <i data-lucide="refresh-cw" style="width: 24px; height: 24px;"></i>
+              </div>
+              <div class="payment-feature-content">
+                <h4>Real-Time Reconciliation</h4>
+                <p>Payments are tracked and reconciled automatically. Know exactly who has paid.</p>
+              </div>
+            </div>
+            <div class="payment-feature">
+              <div class="payment-feature-icon">
+                <i data-lucide="shield" style="width: 24px; height: 24px;"></i>
+              </div>
+              <div class="payment-feature-content">
+                <h4>PCI Compliant</h4>
+                <p>Paystack is PCI DSS Level 1 certified. Bank-level security for all transactions.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="payment-visual scroll-reveal">
+          <div class="paystack-logo">
+            <i data-lucide="zap" style="width: 32px; height: 32px;"></i>
+            <span>Paystack Integration</span>
+          </div>
+          <div class="payment-stats">
+            <div class="payment-stat">
+              <div class="payment-stat-value">99.9%</div>
+              <div class="payment-stat-label">Uptime</div>
+            </div>
+            <div class="payment-stat">
+              <div class="payment-stat-value">₦50M+</div>
+              <div class="payment-stat-label">Processed</div>
+            </div>
+            <div class="payment-stat">
+              <div class="payment-stat-value">2 sec</div>
+              <div class="payment-stat-label">Avg. Transaction</div>
+            </div>
+            <div class="payment-stat">
+              <div class="payment-stat-value">0%</div>
+              <div class="payment-stat-label">Setup Fee</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="security" id="security">
+    <div class="container">
+      <div class="section-header scroll-reveal">
+        <div class="section-badge">
+          <i data-lucide="shield" style="width: 14px; height: 14px;"></i>
+          Security
+        </div>
+        <h2>Bank-Level Security & Access Control</h2>
+        <p>Your estate data is protected with enterprise-grade security. Gate & keypass system ensures only authorized access.</p>
+      </div>
+      <div class="security-grid">
+        <div class="security-card scroll-reveal">
+          <div class="security-icon">
+            <i data-lucide="lock" style="width: 28px; height: 28px;"></i>
+          </div>
+          <h3>Gate & Keypass System</h3>
+          <p>Control access with unique keypass codes for each tenant. Manage visitor access and track entry/exit times.</p>
+        </div>
+        <div class="security-card scroll-reveal">
+          <div class="security-icon">
+            <i data-lucide="shield-check" style="width: 28px; height: 28px;"></i>
+          </div>
+          <h3>256-Bit Encryption</h3>
+          <p>All data encrypted in transit and at rest. Bank-level security meets Nigerian data protection standards.</p>
+        </div>
+        <div class="security-card scroll-reveal">
+          <div class="security-icon">
+            <i data-lucide="file-text" style="width: 28px; height: 28px;"></i>
+          </div>
+          <h3>Audit Logging</h3>
+          <p>Track every action with comprehensive audit logs. Know who did what and when. Full accountability.</p>
+        </div>
+        <div class="security-card scroll-reveal">
+          <div class="security-icon">
+            <i data-lucide="user-check" style="width: 28px; height: 28px;"></i>
+          </div>
+          <h3>Role-Based Access</h3>
+          <p>Control permissions by role. Managers see everything, tenants see only their data. Proper segregation.</p>
+        </div>
+        <div class="security-card scroll-reveal">
+          <div class="security-icon">
+            <i data-lucide="alert-triangle" style="width: 28px; height: 28px;"></i>
+          </div>
+          <h3>Breach Detection</h3>
+          <p>Automatic detection of compromised passwords. Alert users before accounts are breached.</p>
+        </div>
+        <div class="security-card scroll-reveal">
+          <div class="security-icon">
+            <i data-lucide="key" style="width: 28px; height: 28px;"></i>
+          </div>
+          <h3>Secure Authentication</h3>
+          <p>Strong password requirements, session management, and automatic logout. Protect against unauthorized access.</p>
         </div>
       </div>
     </div>
@@ -690,17 +1252,17 @@
         <div class="step scroll-reveal">
           <div class="step-number">1</div>
           <h3>Create Your Estate</h3>
-          <p>Sign up and create your estate profile in under 2 minutes. Choose your branding and customize.</p>
+          <p>Sign up and create your estate profile in under 2 minutes. Choose your branding, set up your properties, and customize the experience.</p>
         </div>
         <div class="step scroll-reveal">
           <div class="step-number">2</div>
           <h3>Invite Tenants</h3>
-          <p>Add tenants with house numbers and contact details. They receive secure login credentials instantly.</p>
+          <p>Add tenants with house numbers and contact details. They receive secure login credentials via email instantly. No training needed.</p>
         </div>
         <div class="step scroll-reveal">
           <div class="step-number">3</div>
           <h3>Start Managing</h3>
-          <p>Track payments, send announcements, handle emergencies — all from one dashboard.</p>
+          <p>Track payments via Paystack, send announcements, handle emergencies — all from one beautiful dashboard. It's that simple.</p>
         </div>
       </div>
     </div>
@@ -710,7 +1272,7 @@
     <div class="container">
       <div class="cta-content scroll-reveal">
         <h2>Ready to Transform Your Estate?</h2>
-        <p>Join hundreds of estates already using EstateFlow to streamline operations and improve tenant satisfaction.</p>
+        <p>Join 500+ Nigerian estates already using EstateFlow to streamline operations, collect dues efficiently, and improve tenant satisfaction. No monthly fees — just 10% on successful payments.</p>
         <div class="cta-buttons">
           <a href="https://estateflow-app-seven.vercel.app" class="btn btn-primary">
             Start Free Trial
@@ -734,7 +1296,7 @@
             </div>
             EstateFlow
           </a>
-          <p>Modern estate management platform built for the future. Secure, beautiful, and powerful.</p>
+          <p>Modern estate management platform built for Nigerian property managers. Secure, beautiful, and powerful.</p>
           <div class="social-links">
             <a href="#" aria-label="Twitter"><i data-lucide="twitter" style="width: 18px; height: 18px;"></i></a>
             <a href="#" aria-label="LinkedIn"><i data-lucide="linkedin" style="width: 18px; height: 18px;"></i></a>
@@ -744,7 +1306,9 @@
         <div class="footer-section">
           <h5>Product</h5>
           <a href="#features">Features</a>
-          <a href="#how-it-works">How It Works</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#payment">Payments</a>
+          <a href="#security">Security</a>
           <a href="https://estateflow-app-seven.vercel.app">Open App</a>
         </div>
         <div class="footer-section">
@@ -752,16 +1316,18 @@
           <a href="#">Documentation</a>
           <a href="https://github.com/ebuka467/estateflow-app">GitHub</a>
           <a href="mailto:support@estateflow.app">Support</a>
+          <a href="#">API</a>
         </div>
         <div class="footer-section">
           <h5>Company</h5>
           <a href="#">About</a>
           <a href="#">Blog</a>
+          <a href="#">Careers</a>
           <a href="#">Contact</a>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 EstateFlow. All rights reserved.</p>
+        <p>&copy; 2026 EstateFlow. All rights reserved. Built with care for Nigerian estates.</p>
       </div>
     </div>
   </footer>
